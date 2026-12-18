@@ -4,7 +4,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
 body{margin:0;background:var(--cream);color:var(--black);font:1rem/1.65 var(--sans)}
-img,svg{max-width:100%;display:block}
+img,svg{max-width:100%;height:auto;display:block}
+.brand img{height:40px}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:0;background:var(--black);color:#fff;padding:.6rem 1rem;z-index:100}
@@ -40,6 +41,8 @@ h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0}
 .hero p{font-family:var(--serif);font-size:1.3rem;max-width:34rem;margin:1.5rem 0 2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .hero figure{margin:0}
+.hero .wrap>*{min-width:0}
+.hero h1{overflow-wrap:break-word}
 @media(min-width:900px){.hero .wrap{grid-template-columns:1.2fr .8fr;align-items:center;padding:4rem 0 4.5rem}}
 
 section{padding:4rem 0}
