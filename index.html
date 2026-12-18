@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="REDPEN — Independent student journal. Education, society, history, politics and culture.">
+  <meta name="theme-color" content="#e3261d">
+  <title>REDPEN — The Press. The People. The Ideas.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+    :root{--red:#e3261d;--ink:#171717;--paper:#f1eee5;--muted:#77736b;--line:rgba(23,23,23,.2)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Sans Bengali",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topline{background:var(--ink);color:var(--paper);padding:9px 5vw;display:flex;justify-content:space-between;gap:12px;font:11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    header{padding:20px 5vw 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:baseline;gap:12px}.brand-name{font-size:clamp(38px,6vw,66px);font-weight:900;letter-spacing:-.09em;line-height:.8}.brand-name span{color:var(--red)}
+    .brand-sub{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;max-width:120px;line-height:1.5}
+    nav{display:flex;gap:clamp(12px,2.4vw,34px);align-items:center;font:11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+    nav a{padding:8px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--red)}
+    .lang{border:1px solid var(--ink);background:transparent;padding:9px 12px;font:11px "DM Mono",monospace;cursor:pointer}
+    .hero{padding:28px 5vw 54px}
+    .hero-kicker{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font:11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+    .hero-kicker b{color:var(--red);font-weight:500}
+    .hero-art{position:relative;min-height:clamp(350px,55vw,660px);overflow:hidden;background:#252321}
+    .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.8)}
+    .hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.12) 75%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 55%)}
+    .hero-copy{position:absolute;z-index:1;left:clamp(20px,5vw,72px);bottom:clamp(24px,5vw,65px);color:white;max-width:850px}
+    .hero-copy .eyebrow{font:12px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#ff554b;margin-bottom:16px}
+    h1{font-size:clamp(48px,9.2vw,126px);line-height:.84;letter-spacing:-.085em;margin:0 0 24px;font-weight:900;text-transform:uppercase}
+    h1 em{font-style:normal;color:var(--red)}
+    .hero-copy p{font-size:clamp(14px,1.5vw,18px);line-height:1.5;max-width:480px;margin:0 0 25px;color:#f1eee5}
+    .cta{display:inline-flex;align-items:center;gap:20px;background:var(--red);color:white;padding:14px 18px;font:12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+    .cta:hover{background:white;color:var(--ink)}
+    .ticker{background:var(--red);color:white;padding:13px 5vw;overflow:hidden;white-space:nowrap;font:12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+    .ticker span{padding-right:36px}
+    .section{padding:72px 5vw;border-bottom:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+    .section-label{font:11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
+    h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.07em;line-height:.95;margin:8px 0 0;text-transform:uppercase}
+    .section-note{max-width:280px;font-size:13px;line-height:1.55;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+    .story{border-top:4px solid var(--ink);padding:18px 0 10px;min-height:210px;display:flex;flex-direction:column}
+    .story.feature{background:var(--red);color:white;padding:20px;border:0;min-height:260px}
+    .story .tag{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+    .story.feature .tag{color:#ffd2ce}
+    .story h3{font-size:clamp(22px,2.5vw,34px);line-height:1;letter-spacing:-.055em;margin:24px 0 12px}
+    .story p{font-size:13px;line-height:1.55;color:var(--muted);max-width:390px}
+    .story.feature p{color:#ffe5e2}
+    .story .read{margin-top:auto;padding-top:18px;font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+    .manifesto{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+    .manifesto h2{font-size:clamp(42px,7vw,90px)}
+    .manifesto h2 span{color:var(--red)}
+    .manifesto p{font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:#c9c4b9;max-width:560px}
+    .manifesto .small{font:11px "DM Mono",monospace;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .about-grid p{font-size:16px;line-height:1.75;max-width:620px}
+    .disclosure{border-left:4px solid var(--red);padding:14px 18px;background:#e7e2d7;font-size:13px;line-height:1.6}
+    footer{background:var(--red);color:white;padding:36px 5vw 24px}
+    .footer-top{display:flex;justify-content:space-between;gap:24px;align-items:start}
+    .footer-logo{font-size:clamp(48px,9vw,100px);font-weight:900;letter-spacing:-.09em;line-height:.8}
+    .footer-meta{font:11px "DM Mono",monospace;line-height:1.8;text-align:right;text-transform:uppercase}
+    .footer-bottom{margin-top:45px;padding-top:14px;border-top:1px solid rgba(255,255,255,.45);display:flex;justify-content:space-between;gap:15px;font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+    .bn{font-family:"Noto Sans Bengali",sans-serif}
+    [data-bn]{display:none}
+    body.bengali [data-en]{display:none} body.bengali [data-bn]{display:initial}
+    body.bengali .block-bn{display:block} body.bengali .block-en{display:none}
+    .block-bn{display:none}
+    @media(max-width:760px){
+      header{align-items:flex-start;flex-wrap:wrap}.brand{width:100%;justify-content:space-between}
+      nav{order:3;width:100%;overflow:auto;padding-top:8px;gap:20px}
+      .lang{position:absolute;right:5vw;top:77px}
+      .grid{grid-template-columns:1fr}.story,.story.feature{min-height:190px}
+      .manifesto,.about-grid{grid-template-columns:1fr}
+      .section{padding-top:52px;padding-bottom:52px}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .footer-top{flex-direction:column}.footer-meta{text-align:left}
+      .footer-bottom{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><span>Independent student journal</span><span>Education · Society · History · Politics</span></div>
+  <header>
+    <a class="brand" href="#" aria-label="REDPEN home">
+      <span class="brand-name">RED<span>PEN</span></span>
+      <span class="brand-sub">The independent student journal</span>
+    </a>
+    <button class="lang" id="languageToggle" type="button">বাংলা / EN</button>
+    <nav aria-label="Main navigation">
+      <a href="#latest">Latest</a><a href="#sections">Sections</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker"><span><b>Vol. 01</b> / Ideas in motion</span><span>Read. Question. Resist.</span></div>
+      <div class="hero-art">
+        <img src="assets/redpen-hero.jpg" alt="Editorial collage of public demonstrations and a parliamentary chamber">
+        <div class="hero-copy">
+          <div class="eyebrow" data-en>Independent thought. Collective voice.</div>
+          <div class="eyebrow bn" data-bn>স্বাধীন চিন্তা। সম্মিলিত কণ্ঠস্বর।</div>
+          <h1 data-en>The press.<br>The people.<br><em>The ideas.</em></h1>
+          <h1 class="bn" data-bn>কলম।<br>মানুষ।<br><em>ভাবনা।</em></h1>
+          <p data-en>A student-led journal exploring education, society, history, politics and culture — with curiosity, clarity and courage.</p>
+          <p class="bn" data-bn>শিক্ষা, সমাজ, ইতিহাস, রাজনীতি ও সংস্কৃতির নানা প্রশ্নে অনুসন্ধানী, স্বাধীন ও সাহসী ছাত্র-সম্পাদিত পত্রিকা।</p>
+          <a class="cta" href="#latest"><span data-en>Explore the journal</span><span data-bn>পত্রিকা পড়ুন</span><span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker"><span>● Independent student journalism</span><span>● Education is a right</span><span>● History matters</span><span>● Question everything</span><span>● Independent student journalism</span></div>
+
+    <section class="section" id="latest">
+      <div class="section-head">
+        <div><div class="section-label">01 / The reading room</div><h2 data-en>Ideas worth<br>reading.</h2><h2 class="bn" data-bn>পড়ার মতো<br>ভাবনা।</h2></div>
+        <p class="section-note" data-en>Reporting, essays, archives and arguments from the campus to the wider world.</p>
+        <p class="section-note bn" data-bn>ক্যাম্পাস থেকে বৃহত্তর সমাজ—সংবাদ, প্রবন্ধ, ইতিহাস ও মতামত।</p>
+      </div>
+      <div class="grid">
+        <article class="story feature">
+          <div class="tag">Featured / Education</div>
+          <h3 data-en>When a library falls silent, a community loses its memory.</h3>
+          <h3 class="bn" data-bn>গ্রন্থাগার নীরব হলে, সমাজ হারায় তার স্মৃতি।</h3>
+          <p data-en>A closer look at public libraries, access to knowledge and the demand for living spaces of learning.</p>
+          <p class="bn" data-bn>গণগ্রন্থাগার, জ্ঞানের অধিকার এবং জীবন্ত শিক্ষাকেন্দ্রের দাবিকে ঘিরে একটি অনুসন্ধান।</p>
+          <div class="read">Read the story ↗</div>
+        </article>
+        <article class="story">
+          <div class="tag">History / Archive</div>
+          <h3 data-en>Remembering the movements that shaped us.</h3>
+          <h3 class="bn" data-bn>যে আন্দোলন আমাদের গড়েছে, তাদের স্মরণ।</h3>
+          <p data-en>Recovering local histories, student struggles and voices often left outside the archive.</p>
+          <p class="bn" data-bn>স্থানীয় ইতিহাস, ছাত্র আন্দোলন ও আর্কাইভের বাইরে থেকে যাওয়া কণ্ঠস্বরের খোঁজ।</p>
+          <div class="read">Explore history ↗</div>
+        </article>
+        <article class="story">
+          <div class="tag">Opinion / Society</div>
+          <h3 data-en>Make room for difficult questions.</h3>
+          <h3 class="bn" data-bn>কঠিন প্রশ্নের জন্য জায়গা রাখুন।</h3>
+          <p data-en>Essays and debates on democracy, equality, public life and the future of education.</p>
+          <p class="bn" data-bn>গণতন্ত্র, সাম্য, জনজীবন ও শিক্ষার ভবিষ্যৎ নিয়ে প্রবন্ধ ও বিতর্ক।</p>
+          <div class="read">Read opinions ↗</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="sections">
+      <div>
+        <div class="small">02 / Our field of view</div>
+        <h2 data-en>Look closer.<br><span>Think deeper.</span></h2>
+        <h2 class="bn" data-bn>আরও দেখুন।<br><span>গভীরে ভাবুন।</span></h2>
+      </div>
+      <div>
+        <p data-en>REDPEN is a space for reporting, research, historical documentation, criticism and debate. We believe ideas should be examined, evidence should matter, and public knowledge should remain accessible.</p>
+        <p class="bn" data-bn>REDPEN সংবাদ, গবেষণা, ইতিহাসচর্চা, সমালোচনা ও বিতর্কের একটি পরিসর। আমরা মনে করি—ভাবনাকে যাচাই করতে হবে, তথ্যকে গুরুত্ব দিতে হবে এবং জনজ্ঞানকে সকলের নাগালে রাখতে হবে।</p>
+        <div class="small">Education / Society / History / Politics / Culture</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <div><div class="section-label">03 / About REDPEN</div><h2 data-en>A journal, not<br>a noticeboard.</h2><h2 class="bn" data-bn>শুধু বিজ্ঞপ্তি নয়,<br>একটি পত্রিকা।</h2></div>
+      </div>
+      <div class="about-grid">
+        <p data-en>Born from a commitment to student expression and public discussion, REDPEN aims to document events, preserve memory and make room for informed disagreement. Its roots are local; its horizon is wider.</p>
+        <p class="bn" data-bn>ছাত্রছাত্রীদের মতপ্রকাশ ও জনআলোচনার অঙ্গীকার থেকে REDPEN-এর যাত্রা। ঘটনা নথিবদ্ধ করা, স্মৃতি সংরক্ষণ এবং যুক্তিনির্ভর মতভেদের পরিসর তৈরি করাই এর লক্ষ্য। শিকড় স্থানীয়, দৃষ্টিভঙ্গি বৃহত্তর।</p>
+        <div class="disclosure"><strong>Editorial disclosure</strong><br>REDPEN is an independent editorial platform associated with the student movement. This association should be stated transparently; editorial content and opinions are published under the journal's own editorial responsibility.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-top">
+      <div><div class="footer-logo">REDPEN<span style="color:#171717">.</span></div><p style="max-width:380px;line-height:1.6">The press. The people. The ideas.<br>শিক্ষা · সমাজ · ইতিহাস · রাজনীতি</p></div>
+      <div class="footer-meta">Independent student journal<br>Write to the editors<br><a href="mailto:editor@redpen.in">editor@redpen.in</a><br><br>Follow the conversation ↗</div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 REDPEN</span><span>Read critically. Think freely.</span><span>Made for the public record.</span></div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('languageToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('bengali');
+      document.documentElement.lang = document.body.classList.contains('bengali') ? 'bn' : 'en';
+    });
+  </script>
+</body>
+</html>
